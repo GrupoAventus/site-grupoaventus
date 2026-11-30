@@ -15,5 +15,19 @@ Com o número preenchido, "Fale com um especialista" abre o WhatsApp direto. Vaz
 Os contatos vão para o Apps Script do AventusCS (ação `siteLead`) e aparecem no **Centro de operações**.
 
 ## Domínio
-No Railway: serviço → Settings → Networking → Custom Domain. Depois crie no Registro.br os registros que o Railway mostrar.
+O site de verdade (Railway) fica em **www.grupoaventus.com.br**. O domínio sem `www`
+(`grupoaventus.com.br`) não pode apontar direto para o Railway — o padrão de DNS não permite
+CNAME no domínio raiz, e o Registro.br não tem o recurso (ALIAS/ANAME) que resolveria isso sem
+precisar trocar de provedor de DNS. Por isso o domínio raiz é servido pelo **GitHub Pages**
+(pasta `docs/` deste repositório, habilitada em Settings → Pages), que só redireciona para
+`www.grupoaventus.com.br`.
+
+Registros a criar no Registro.br (Configurar endereçamento → Modo avançado → Configurar zona DNS):
+- `A` `@` → `185.199.108.153`
+- `A` `@` → `185.199.109.153`
+- `A` `@` → `185.199.110.153`
+- `A` `@` → `185.199.111.153`
+- `CNAME` `www` → (endereço que o Railway mostrar em Settings → Networking → Custom Domain)
+- `TXT` `_railway-verify.www` → (valor que o Railway mostrar)
+
 Não mexa no CNAME `clientes` (é o AventusCS).
